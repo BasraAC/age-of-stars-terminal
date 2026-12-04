@@ -1,0 +1,40 @@
+# Age of Stars: Ranni's cold moonlight on Elden Ring's menu language.
+# Interface = parchment + muted gold. Blue belongs only to magic (moon, glintstone, FP).
+# Design model: ../design/elden-wall.html. Pair with layouts/elden.toml.
+bg        = "#07080b"   # warm black, like the game's menus
+fg        = "#e6dcc3"   # parchment text
+dim       = "#3a3a42"   # unlit lines
+primary   = "#8fb4ff"   # moonlight blue (magic only)
+secondary = "#c3d3f4"   # pale moon
+tertiary  = "#4a4f8f"   # night violet, used sparingly
+highlight = "#c9ad72"   # grace gold
+alert     = "#9e2a2b"   # HP red
+ok        = "#4f8a3d"   # stamina green
+
+# extra roles the Elden widgets use (fx.pal.parchment, fx.pal.ash, ...)
+parchment = "#e6dcc3"
+ash       = "#948b78"   # secondary text, panel titles
+gold      = "#c9ad72"   # hairlines, selections
+announce  = "#dcc489"   # big proclamations
+fp        = "#3a5bb8"   # FP blue
+
+[kitty]
+background = "#07080b"
+background_opacity = 0.8
+
+[niri]                  # a quiet gilded edge instead of a neon glow
+border = ["#5c4f33", "#2b2a30"]
+width  = 1
+glow   = "#000000"
+
+[chrome]
+style = "serif"         # Cinzel title over a tapered gold hairline; no ticker
+title_color = "ash"
+line_color = "gold"
+header_rows = 3
+emblem = "crescent"    # a Carian moon at the heart of every panel's rule
+canvas_fade = 0.12     # pictures fade out at the panel edges instead of ending in a box
+glitch_style = "shimmer"
+
+# [type]               # swap the fonts: face = ["path/to/font.ttf", weight]
+# title = ["~/.local/share/fonts/EldenStyle/Cinzel[wght].ttf", 500]

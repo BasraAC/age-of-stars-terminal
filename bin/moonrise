@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Moonrise: the Age of Stars intro. Any key skips it.
+#   moonrise                play it in this kitty window
+#   moonrise --fullscreen   play it in a new fullscreen kitty window
+set -euo pipefail
+INTRO="${AGE_OF_STARS_HOME:-$HOME/.local/share/age-of-stars}/intro"
+if [[ "${1:-}" == "--fullscreen" ]]; then
+  exec kitty --start-as=fullscreen -o background=#07080b -o background_opacity=0.92 \
+    -o window_padding_width=0 "$0"
+fi
+if [[ "${TERM:-}" != xterm-kitty ]]; then
+  echo "moonrise needs kitty: it draws with kitty's graphics protocol" >&2
+  exit 1
+fi
+HACKERFX_THEME=ageofstars exec python3 "$INTRO/engine/hackerfx.py" moonrise '{"glitch": 0}'

@@ -1,0 +1,89 @@
+# Starship prompt for the Age of Stars terminal: end-4's layout in moonlight blues.
+# Needs a Nerd Font (JetBrainsMono Nerd Font) for the segment caps and icons.
+"$schema" = "https://starship.rs/config-schema.json"
+add_newline = true
+palette = "matugen"
+
+format = """
+$username$directory$git_branch$git_status$python$nodejs$rust$cmd_duration
+$character"""
+
+[palettes.matugen]
+primary                = "#a8c8ff"
+on_primary             = "#06305f"
+primary_container      = "#254777"
+on_primary_container   = "#d6e3ff"
+secondary_container    = "#3e4758"
+on_secondary_container = "#d9e3f8"
+tertiary               = "#dbbce1"
+tertiary_container     = "#563e5d"
+on_tertiary_container  = "#f9d8fe"
+on_surface_variant     = "#c4c6cf"
+error                  = "#ffb4ab"
+
+[username]
+show_always = true
+style_user = "bold fg:on_primary bg:primary"
+style_root = "bold fg:on_primary bg:error"
+format = "[](fg:primary)[ $user]($style)[](fg:primary) "
+
+[directory]
+home_symbol = " "
+read_only = " 󰌾"
+truncation_length = 2
+truncation_symbol = "…/"
+style = "fg:on_primary_container bg:primary_container"
+format = "[](fg:primary_container)[󰉋 $path]($style)[$read_only]($style)[](fg:primary_container) "
+
+[directory.substitutions]
+"Desktop" = " "
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰎈 "
+"Pictures" = " "
+"Videos" = " "
+"GitHub" = "󰊤 "
+
+[git_branch]
+symbol = "󰘬"
+truncation_length = 16
+truncation_symbol = "…"
+format = "[](fg:tertiary_container)[$symbol $branch](fg:on_tertiary_container bg:tertiary_container)[](fg:tertiary_container) "
+
+[git_status]
+style = "fg:tertiary"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "󰞇 "
+ahead = "⇡$count "
+behind = "⇣$count "
+diverged = "⇕ "
+untracked = "?$count "
+stashed = "󰏗 "
+modified = "!$count "
+staged = "+$count "
+renamed = "»$count "
+deleted = "✘$count "
+
+[python]
+symbol = " "
+format = "[$symbol$version( ($virtualenv))](fg:on_surface_variant) "
+
+[nodejs]
+symbol = " "
+format = "[$symbol$version](fg:on_surface_variant) "
+
+[rust]
+symbol = " "
+format = "[$symbol$version](fg:on_surface_variant) "
+
+[cmd_duration]
+min_time = 500
+format = "[](fg:secondary_container)[󰪢 $duration](fg:on_secondary_container bg:secondary_container)[](fg:secondary_container)"
+
+[character]
+success_symbol = "[  ❯](bold fg:primary)"
+error_symbol = "[  ❯](bold fg:error)"
+vimcmd_symbol = "[  ❮](bold fg:tertiary)"
+
+[package]
+disabled = true
